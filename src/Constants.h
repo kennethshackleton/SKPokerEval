@@ -24,8 +24,8 @@
 
 #define SPADE 0
 #define HEART 1
-#define DIAMOND 8
-#define CLUB 57
+#define DIAMOND 25
+#define CLUB 32
 
 #define INDEX_SPADE 0
 #define INDEX_HEART 1

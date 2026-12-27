@@ -37,9 +37,11 @@ public:
     auto const key = card[i] + card[j] + card[k] + card[m] + card[n] +
       card[p] + card[q];
     if (TDoFlushCheck) {
-      auto const suit = flush_check[key >> FLUSH_BIT_SHIFT];
-      if (NOT_A_SUIT != suit) [[unlikely]] {
-        auto const& s = suit_kronecker[suit];
+      auto const flush_key = static_cast<uint16_t>(
+        key >> FLUSH_BIT_SHIFT);
+      auto const flush_suit = flush_check[flush_key];
+      if (NOT_A_SUIT != flush_suit) [[unlikely]] {
+        auto const& s = suit_kronecker[flush_suit];
         return flush_ranks[s[i] | s[j] | s[k] | s[m] | s[n] | s[p] | s[q]];
       }
     }
