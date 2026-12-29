@@ -27,6 +27,13 @@ protected:
   FiveEval const five_eval;
 };
 
+TEST_F(SevenEvalTest, FlushCheckUsesEightBitKeys) {
+  ASSERT_EQ(INDEX_CLUB, flush_check[224]);
+  ASSERT_EQ(NOT_A_SUIT, flush_check[124]);
+  ASSERT_EQ(five_eval.GetRank(3, 7, 11, 15, 19, 23, 27),
+            SevenEval::GetRank(3, 7, 11, 15, 19, 23, 27));
+}
+
 TEST_F(SevenEvalTest, CompareWithFiveEval) {
   std::atomic<long> count(0);
   auto const outer = [&](int const& i) {
